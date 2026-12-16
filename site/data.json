@@ -5,7 +5,8 @@
     "active_rules": 2049432,
     "raw_rules": 2174124,
     "duplicates_removed": 124692,
-    "source_count": 8
+    "source_count": 8,
+    "artifact_size_bytes": 43175255
   },
   "sources": [
     {
