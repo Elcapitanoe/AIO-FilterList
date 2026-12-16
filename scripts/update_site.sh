@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Generate the JSON consumed by the GitHub Pages dashboard.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -49,8 +48,14 @@ raw_rules="${raw_rules%% *}"
 duplicates_removed="${duplicates_removed%% *}"
 active_rules="${active_rules%% *}"
 
+artifact_size_bytes=0
+if [[ -f AIO_Filter_List.txt ]]; then
+    artifact_size_bytes="$(wc -c < AIO_Filter_List.txt | tr -d '[:space:]')"
+fi
+
 if [[ -z "$build_timestamp" || ! "$raw_rules" =~ ^[0-9]+$ \
-    || ! "$duplicates_removed" =~ ^[0-9]+$ || ! "$active_rules" =~ ^[0-9]+$ ]]; then
+    || ! "$duplicates_removed" =~ ^[0-9]+$ || ! "$active_rules" =~ ^[0-9]+$ \
+    || ! "$artifact_size_bytes" =~ ^[0-9]+$ ]]; then
     log_error 'Build telemetry in build.log is incomplete or invalid.'
     exit 1
 fi
@@ -118,10 +123,12 @@ jq -n \
     --argjson raw_rules "$raw_rules" \
     --argjson duplicates_removed "$duplicates_removed" \
     --argjson source_count "$source_count" \
+    --argjson artifact_size_bytes "$artifact_size_bytes" \
     --slurpfile sources "$TMP_SOURCES" \
     '{generated_at:$generated_at, version:$version,
       metrics:{active_rules:$active_rules, raw_rules:$raw_rules,
-      duplicates_removed:$duplicates_removed, source_count:$source_count},
+      duplicates_removed:$duplicates_removed, source_count:$source_count,
+      artifact_size_bytes:$artifact_size_bytes},
       sources:$sources}' > "$TMP_JSON"
 
 mv -f "$TMP_JSON" site/data.json

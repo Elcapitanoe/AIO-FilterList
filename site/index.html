@@ -35,6 +35,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -63,7 +67,6 @@
       padding: 0 16px;
     }
 
-    /* Top Navigation */
     .nav-bar {
       border-bottom: 1px solid var(--border);
       background-color: rgba(13, 17, 23, 0.92);
@@ -130,7 +133,6 @@
       border-radius: 50%;
     }
 
-    /* Header / Hero */
     .header-section {
       padding: 36px 0 28px;
       border-bottom: 1px solid var(--border-muted);
@@ -151,7 +153,6 @@
       margin-bottom: 24px;
     }
 
-    /* Telemetry HUD Grid */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -186,10 +187,10 @@
       margin-top: 2px;
     }
 
-    /* Content Layout */
     .content-section {
       padding: 32px 0;
       border-bottom: 1px solid var(--border-muted);
+      scroll-margin-top: 72px;
     }
     .section-header {
       margin-bottom: 16px;
@@ -209,7 +210,6 @@
       margin-top: 2px;
     }
 
-    /* Endpoint Blocks */
     .endpoints-stack {
       display: flex;
       flex-direction: column;
@@ -315,7 +315,6 @@
       color: #fff;
     }
 
-    /* Client Integration Tabs */
     .tabs-container {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -380,7 +379,6 @@
       color: #7ee787;
     }
 
-    /* Upstream Sources Table */
     .table-controls {
       display: flex;
       align-items: center;
@@ -476,7 +474,6 @@
       color: var(--text-muted);
     }
 
-    /* Pipeline Architecture Box */
     .pipeline-ascii-card {
       background-color: var(--code-bg);
       border: 1px solid var(--border);
@@ -487,9 +484,9 @@
       font-size: 12px;
       line-height: 1.5;
       color: var(--text);
+      white-space: pre;
     }
 
-    /* Footer */
     .site-footer {
       padding: 32px 0 48px;
       font-size: 12.5px;
@@ -518,7 +515,6 @@
       color: var(--text);
     }
 
-    /* Responsive adjustments */
     @media (max-width: 768px) {
       .metrics-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -550,7 +546,6 @@
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <nav class="nav-bar">
     <div class="container nav-inner">
       <a href="https://github.com/Elcapitanoe/AIO-FilterList" class="nav-brand" target="_blank" rel="noopener">
@@ -570,7 +565,6 @@
     </div>
   </nav>
 
-  <!-- Header / Overview -->
   <header class="header-section">
     <div class="container">
       <h1 class="header-title">AIO Filter List</h1>
@@ -578,7 +572,6 @@
         A unified, deduplicated filter list built from the configured upstream feeds. Build statistics and source mirrors update with the daily synchronization.
       </p>
 
-      <!-- Key Metrics -->
       <div class="metrics-grid">
         <div class="metric-cell">
           <div class="metric-label">Active Unique Rules</div>
@@ -604,7 +597,6 @@
     </div>
   </header>
 
-  <!-- Distribution Endpoints -->
   <section class="content-section" id="endpoints">
     <div class="container">
       <div class="section-header">
@@ -613,13 +605,12 @@
       </div>
 
       <div class="endpoints-stack">
-        <!-- Primary Custom Domain -->
         <div class="endpoint-card">
           <div class="endpoint-meta">
             <div class="endpoint-title">
               <span>Primary CDN Endpoint</span>
               <span class="endpoint-tag primary">Custom Domain</span>
-              <span class="endpoint-tag">34 MB</span>
+              <span class="endpoint-tag" id="metricFileSize">-- MiB</span>
             </div>
             <div>
               <a href="abp:subscribe?location=https%3A%2F%2Fhosts.domi.my.id%2FAIO_Filter_List.txt&amp;title=AIO%20Filter%20List" class="btn-subscribe" title="Subscribe via uBlock Origin / AdGuard">
@@ -633,7 +624,6 @@
           </div>
         </div>
 
-        <!-- GitHub Raw Mirror -->
         <div class="endpoint-card">
           <div class="endpoint-meta">
             <div class="endpoint-title">
@@ -647,7 +637,6 @@
           </div>
         </div>
 
-        <!-- jsDelivr Global Edge -->
         <div class="endpoint-card">
           <div class="endpoint-meta">
             <div class="endpoint-title">
@@ -664,7 +653,6 @@
     </div>
   </section>
 
-  <!-- Client Integration Guide -->
   <section class="content-section" id="clients">
     <div class="container">
       <div class="section-header">
@@ -680,11 +668,10 @@
           <button class="tab-btn" onclick="switchTab('tab-cli', this)">CLI / Script</button>
         </div>
 
-        <!-- Tab 1: uBlock Origin -->
         <div class="tab-pane active" id="tab-ublock">
           <p class="tab-desc">Add as an external subscription in the uBlock Origin dashboard:</p>
           <div class="code-block-wrapper">
-            <pre class="code-block"><span class="comment"># 1. Open uBlock Origin Dashboard -> "Filter lists" tab</span>
+            <pre class="code-block"><span class="comment"># 1. Open uBlock Origin Dashboard -&gt; "Filter lists" tab</span>
 <span class="comment"># 2. Scroll to the bottom and expand "Custom"</span>
 <span class="comment"># 3. Check "Import..." and paste the URL below:</span>
 <span class="highlight">https://hosts.domi.my.id/AIO_Filter_List.txt</span>
@@ -693,12 +680,11 @@
           </div>
         </div>
 
-        <!-- Tab 2: AdGuard Home -->
         <div class="tab-pane" id="tab-adguard">
           <p class="tab-desc">Configure in the AdGuard Home Web Administrator interface:</p>
           <div class="code-block-wrapper">
-            <pre class="code-block"><span class="comment"># 1. Navigate to: Filters -> DNS blocklists</span>
-<span class="comment"># 2. Click "Add blocklist" -> "Add a custom list"</span>
+            <pre class="code-block"><span class="comment"># 1. Navigate to: Filters -&gt; DNS blocklists</span>
+<span class="comment"># 2. Click "Add blocklist" -&gt; "Add a custom list"</span>
 <span class="comment"># 3. Name: "AIO Filter List"</span>
 <span class="comment"># 4. URL:</span>
 <span class="highlight">https://hosts.domi.my.id/AIO_Filter_List.txt</span>
@@ -707,12 +693,11 @@
           </div>
         </div>
 
-        <!-- Tab 3: Pi-hole -->
         <div class="tab-pane" id="tab-pihole">
           <p class="tab-desc">Add to Pi-hole v5 / v6 adlists database:</p>
           <div class="code-block-wrapper">
             <pre class="code-block"><span class="comment"># In Pi-hole Web Admin:</span>
-<span class="comment"># 1. Go to: Adlists (Group Management -> Adlists)</span>
+<span class="comment"># 1. Go to: Adlists (Group Management -&gt; Adlists)</span>
 <span class="comment"># 2. Add Address:</span>
 <span class="highlight">https://hosts.domi.my.id/AIO_Filter_List.txt</span>
 <span class="comment"># 3. Click "Add"</span>
@@ -722,7 +707,6 @@ pihole -g</pre>
           </div>
         </div>
 
-        <!-- Tab 4: CLI -->
         <div class="tab-pane" id="tab-cli">
           <p class="tab-desc">Download to a temporary file, then replace the local copy:</p>
           <div class="code-block-wrapper">
@@ -739,7 +723,6 @@ wc -l AIO_Filter_List.txt</pre>
     </div>
   </section>
 
-  <!-- Upstream Sources Registry -->
   <section class="content-section" id="sources">
     <div class="container">
       <div class="section-header">
@@ -773,7 +756,6 @@ wc -l AIO_Filter_List.txt</pre>
     </div>
   </section>
 
-  <!-- Pipeline Architecture -->
   <section class="content-section" id="pipeline">
     <div class="container">
       <div class="section-header">
@@ -781,8 +763,7 @@ wc -l AIO_Filter_List.txt</pre>
         <p class="section-subtitle">Deterministic aggregation lifecycle executed daily via GitHub Actions.</p>
       </div>
 
-      <div class="pipeline-ascii-card">
-+---------------------------------------------------------------------------------------------+
+      <pre class="pipeline-ascii-card">+---------------------------------------------------------------------------------------------+
 |                                  AIO-FilterList Pipeline                                    |
 +---------------------------------------------------------------------------------------------+
 |                                                                                             |
@@ -798,7 +779,7 @@ wc -l AIO_Filter_List.txt</pre>
 |            |                                                                                |
 |            v                                                                                |
 |  [Stage 3: Artifact] -> prepend official Adblock header with dynamic timestamp &amp; counts    |
-|                         atomic swap into AIO_Filter_List.txt (about 53.4 MiB, 2.5M+ rules) |
+|                         atomic swap into AIO_Filter_List.txt                                |
 |            |                                                                                |
 |            v                                                                                |
 |  [Stage 4: Telemetry]   awk HTML comment marker injection into README.md                    |
@@ -807,12 +788,10 @@ wc -l AIO_Filter_List.txt</pre>
 |            v                                                                                |
 |  [Stage 5: Edge Deploy] published to GitHub Pages (hosts.domi.my.id) &amp; CDN mirrors          |
 |                                                                                             |
-+---------------------------------------------------------------------------------------------+
-      </div>
++---------------------------------------------------------------------------------------------+</pre>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 16px;">
       <div class="footer-left">
@@ -857,6 +836,11 @@ wc -l AIO_Filter_List.txt</pre>
       document.getElementById('metricDuplicateRate').textContent = duplicateRate + '% redundancy purged';
       document.getElementById('registrySubtitle').textContent =
         'All ' + metrics.source_count + ' configured lists, raw line counts, and mirror endpoints.';
+
+      if (typeof metrics.artifact_size_bytes === 'number' && metrics.artifact_size_bytes > 0) {
+        const sizeMb = (metrics.artifact_size_bytes / (1024 * 1024)).toFixed(1);
+        document.getElementById('metricFileSize').textContent = sizeMb + ' MiB';
+      }
 
       const body = document.querySelector('#sourcesTable tbody');
       body.replaceChildren();
