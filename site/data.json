@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16 14:49:47 UTC+7",
-  "version": "26.12.16.1449",
+  "generated_at": "2026-12-16 17:48:17 UTC+7",
+  "version": "26.12.16.1748",
   "metrics": {
-    "active_rules": 2046106,
-    "raw_rules": 2170593,
-    "duplicates_removed": 124487,
+    "active_rules": 2049432,
+    "raw_rules": 2174124,
+    "duplicates_removed": 124692,
     "source_count": 8
   },
   "sources": [
@@ -13,56 +13,56 @@
       "filename": "hagezi-anti-piracy.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/anti.piracy.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-anti-piracy.txt",
-      "raw_lines": 62754,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 62957,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "HaGeZi's DoH/VPN/Tor/Proxy Bypass",
       "filename": "hagezi-doh-vpn-proxy-bypass.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-vpn-proxy-bypass.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-doh-vpn-proxy-bypass.txt",
-      "raw_lines": 15291,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 15285,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "HaGeZi's Gambling",
       "filename": "hagezi-gambling.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-gambling.txt",
-      "raw_lines": 711844,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 715703,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "HaGeZi's Multi Pro",
       "filename": "hagezi-pro.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-pro.txt",
-      "raw_lines": 237498,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 237082,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "HaGeZi's NSFW",
       "filename": "hagezi-nsfw.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/nsfw.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-nsfw.txt",
-      "raw_lines": 102256,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 101926,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "HaGeZi's Pop-Up Ads",
       "filename": "hagezi-popupads.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-popupads.txt",
-      "raw_lines": 70982,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 70995,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "HaGeZi's Threat Intelligence Feeds",
       "filename": "hagezi-tif.txt",
       "upstream_url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt",
       "mirror_url": "https://hosts.domi.my.id/filters/hagezi-tif.txt",
-      "raw_lines": 835220,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "raw_lines": 835428,
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     },
     {
       "title": "ShadowWhisperer's Tracking",
@@ -70,7 +70,7 @@
       "upstream_url": "https://cdn.jsdelivr.net/gh/ShadowWhisperer/BlockLists@latest/Lists/Tracking",
       "mirror_url": "https://hosts.domi.my.id/filters/shadowwhisperer-tracking.txt",
       "raw_lines": 134852,
-      "last_updated": "2026-12-16 14:49:47 UTC+7"
+      "last_updated": "2026-12-16 17:48:17 UTC+7"
     }
   ]
 }
