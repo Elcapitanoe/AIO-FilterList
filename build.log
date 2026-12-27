@@ -1,13 +1,13 @@
 ==================================================
         AIO FILTER LIST - AUTOMATED BUILD LOG
 ==================================================
-Build Timestamp : 2026-12-27 03:34:15 UTC+7
-Version tag     : 26.12.27.0334
+Build Timestamp : 2026-12-28 04:11:57 UTC+7
+Version tag     : 26.12.28.0411
 Sources Synced  : 8 upstream lists
-Input signature : 9d4af0776eb06a4b0754c8981460459ce834582bd301cc5d6e7291f156936f3c
-Merged SHA256   : 5aadbf3256ec1f05129ba75e25c8070bd0725605ee5862839cc8aaddec6afecb
+Input signature : 0bbdd08094618bd80390df38279def5cb266c35a79da85f05dba30b57ac520e9
+Merged SHA256   : b02ca168fc38ba56d29224e151c82a0fda98a75393ba51c8ae672cd1c4dfa3c5
 ==================================================
-Raw Rules       : 2453746
-Duplicates Drop : 127495
-Final Payload   : 2326251 active rules
+Raw Rules       : 2464023
+Duplicates Drop : 129467
+Final Payload   : 2334556 active rules
 ==================================================
